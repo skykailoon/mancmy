@@ -2,9 +2,10 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
+<meta name="devotion-build" content="202612201303">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://mancmy.com/workplace-devotion/; manifest-src https://mancmy.com/workplace-devotion/manifest.webmanifest; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src https://int9.bolcc.taipei; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://mancmy.com/workplace-devotion/; manifest-src https://mancmy.com/workplace-devotion/manifest.webmanifest; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src https://int9.bolcc.taipei; connect-src https://mancmy.com/workplace-devotion/index.html; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="description" content="职场灵修，由乔美伦主讲。创世记 87 天音频可聆听，其余四卷内容待整理。">
 <meta property="og:title" content="职场灵修">
@@ -18,8 +19,10 @@
 <link rel="manifest" href="/workplace-devotion/manifest.webmanifest">
 <link rel="canonical" href="https://mancmy.com/workplace-devotion">
 <script>
+const devotionTicket=location.pathname==='/workplace-devotion/index.html'&&/[?&]wd_revision=(\d{12})$/.exec(location.search);
+const devotionArrival=devotionTicket?Number(devotionTicket[1]):0;
 if (location.pathname === '/workplace-devotion/' || location.pathname === '/workplace-devotion/index.html') {
- history.replaceState(history.state, '', '/workplace-devotion' + location.search + location.hash);
+ history.replaceState(history.state, '', '/workplace-devotion' + (devotionTicket?location.search.slice(0,devotionTicket.index):location.search) + location.hash);
 }
 </script>
 <style>
@@ -104,7 +107,7 @@ input[type=range]{display:block;width:100%;margin:0;height:44px;cursor:pointer;a
 #cueList .cue{display:inline;cursor:pointer;touch-action:manipulation;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #cueList .cue[aria-current=true]{background:#f8dda1;color:#173f37}
 #cueList .cue:focus-visible{outline:2px solid var(--rust);outline-offset:1px}
-@media(hover:hover){#cueList .cue:hover{text-decoration:underline;text-underline-offset:.14em}}
+
 @media(max-height:700px){
  .articleMode .player{padding:4px 10px 6px}
  .articleMode .top{min-height:44px}
@@ -751,5 +754,77 @@ episodes.forEach((d,i)=>{
 });
 listening.read();
 restore();
+// Bump the numeric devotion-build meta tag for each release. No background timer.
+(()=>{
+ if(location.origin!=='https://mancmy.com'||location.pathname!=='/workplace-devotion')return;
+ const build=Number(document.querySelector('meta[name="devotion-build"]').content);
+ const endpoint=location.origin+'/workplace-devotion/index.html';
+ const resumeKey='mancmy:workplace-devotion:handoff:v1';
+ let waiting=false,busy=false,changing=false,timer;
+ if(devotionArrival){
+  try{
+   const raw=sessionStorage.getItem(resumeKey);
+   if(raw)sessionStorage.removeItem(resumeKey);
+   const state=raw&&JSON.parse(raw);
+   if(state&&state.rev===devotionArrival&&state.day===current&&Date.now()-state.at<120000){
+    if(state.back&&current>=0)history.replaceState({day:current},'');
+    if(audio&&Number.isFinite(state.pos)&&state.pos>0){
+     const target=audio;
+     target.addEventListener('loadedmetadata',()=>{
+      if(target===audio&&target.paused&&target.currentTime===0&&state.pos<target.duration)
+       target.currentTime=state.pos
+     },{once:true});
+     target.preload='metadata';target.load()
+    }
+   }
+  }catch{}
+ }
+ const blocked=()=>document.hidden||navigator.onLine===false||changing;
+ function queue(){
+  if(blocked())return;
+  clearTimeout(timer);timer=setTimeout(check,160)
+ }
+ async function check(){
+  if(blocked()||busy)return;
+  busy=true;
+  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),8000);
+  try{
+   const r=await fetch(endpoint+'?wd_check='+Date.now(),{cache:'no-store',mode:'same-origin',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',headers:{Range:'bytes=0-1023'},signal:ctrl.signal});
+   if(![200,206].includes(r.status)||!/^text\/html\b/i.test(r.headers.get('content-type')||'')||!r.body)return;
+   if(r.status===206&&!/^bytes 0-1023\/[0-9]+$/.test(r.headers.get('content-range')||''))return;
+   const reader=r.body.getReader(),decoder=new TextDecoder();
+   let start='';
+   while(start.length<512){
+    const {done,value}=await reader.read();if(done)break;
+    start+=decoder.decode(value.subarray(0,1024),{stream:true})
+   }
+   reader.cancel().catch(()=>{});
+   const m=/^<!DOCTYPE html>\s*<html lang="zh-Hans">\s*<head>\s*<meta charset="utf-8">\s*<meta name="devotion-build" content="(\d{12})">/.exec(start);
+   if(!m||blocked())return;
+   const rev=Number(m[1]);
+   if(rev<=Math.max(build,devotionArrival)){waiting=false;return}
+   waiting=true;
+   if(audio&&(!audio.paused||audio.seeking))return;
+   if(!window.dispatchEvent(new Event('devotion-before-update',{cancelable:true})))return;
+   const pos=audio&&!audio.ended&&audio.currentTime>0?audio.currentTime:0;
+   try{
+    sessionStorage.setItem(resumeKey,JSON.stringify({rev,day:current,back:history.state?.day===current,pos,at:Date.now()}))
+   }catch{if(pos)return}
+   if(blocked()||audio&&(!audio.paused||audio.seeking))return;
+   changing=true;
+   location.replace(endpoint+(location.search?location.search+'&':'?')+'wd_revision='+rev+location.hash)
+  }catch{changing=false}
+  finally{clearTimeout(timeout);busy=false}
+ }
+ window.addEventListener('pageshow',queue);
+ window.addEventListener('online',queue);
+ document.addEventListener('visibilitychange',queue);
+ document.addEventListener('resume',queue);
+ const retry=()=>{if(waiting)queue()};
+ document.addEventListener('ended',retry,true);
+ window.addEventListener('popstate',retry);
+ $('back').addEventListener('click',retry);
+ queue()
+})();
 </script>
 </body></html>
