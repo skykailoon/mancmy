@@ -2,7 +2,7 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta name="devotion-build" content="202612201306">
+<meta name="devotion-build" content="202612201311">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://mancmy.com/workplace-devotion/; manifest-src https://mancmy.com/workplace-devotion/manifest.webmanifest; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src https://int9.bolcc.taipei; connect-src https://mancmy.com/workplace-devotion/index.html; base-uri 'none'; form-action 'none'">
@@ -879,6 +879,7 @@ restore();
  }
  window.addEventListener('pageshow',queue);
  window.addEventListener('online',queue);
+ window.addEventListener('focus',queue);
  document.addEventListener('visibilitychange',queue);
  document.addEventListener('resume',queue);
  const retry=()=>{if(waiting)queue()};
