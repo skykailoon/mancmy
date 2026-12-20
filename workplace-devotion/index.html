@@ -2,7 +2,7 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta name="devotion-build" content="202612201311">
+<meta name="devotion-build" content="202612201324">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://mancmy.com/workplace-devotion/; manifest-src https://mancmy.com/workplace-devotion/manifest.webmanifest; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src https://int9.bolcc.taipei; connect-src https://mancmy.com/workplace-devotion/index.html; base-uri 'none'; form-action 'none'">
@@ -255,10 +255,13 @@ body.articleMode[data-day] .reading{margin-top:var(--space)}
 @media(max-height:620px){#completion{min-height:29px;padding-block:4px}}
 #reflection{margin:var(--space) 0 24px;border-radius:20px;background:#f6f7f4;border:1px solid var(--line);padding:16px;color:var(--ink)}
 #reflectionLabel{display:block;font-weight:600;cursor:text}
-#reflectionText{display:block;width:100%;min-height:5.4rem;padding:8px 0;resize:vertical;border:none;background:transparent;color:inherit;font:inherit;font-size:max(16px,1rem);line-height:1.6}
-#reflectionText:focus-visible,#reflectionSubmit:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
-#reflection .row{border-top:1px solid var(--line);margin-top:6px;padding-top:11px}
-#reflectionPrivacy,#reflectionHint{font-size:.86rem;color:var(--muted);line-height:1.5}
+#reflectionText{display:block;width:100%;min-height:5.4rem;padding:8px;border-radius:12px;resize:vertical;border:none;background:#f6f7f4;color:inherit;font:inherit;font-size:max(16px,1rem);line-height:1.6}
+#reflectionText:focus{outline:none;box-shadow:inset 0 0 0 2px #68847b}
+@media(forced-colors:active){#reflectionText:focus{outline:2px solid Highlight;outline-offset:-2px}}
+#reflectionSubmit:disabled{background:#dbe7df;color:#23483f;opacity:1}
+#reflectionSubmit:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+#reflection .row{justify-content:flex-end;border-top:1px solid var(--line);margin-top:6px;padding-top:11px}
+#reflectionHint{font-size:.86rem;color:var(--muted);line-height:1.5}
 #reflectionHint:not(:empty){margin-top:8px}
 #reflectionSubmit{background:#173f37;color:#fff;border:0;border-radius:24px;min-height:44px;padding:8px 24px;font-weight:600}
 </style>
@@ -381,8 +384,8 @@ body.articleMode[data-day] .reading{margin-top:var(--space)}
 <span role="status" id="help" hidden></span></section>
 <section id="reflection" aria-labelledby="reflectionLabel">
  <label id="reflectionLabel" for="reflectionText">写下你今日的领受</label>
- <textarea id="reflectionText" rows="3" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="reflectionPrivacy reflectionHint"></textarea>
- <div class="row"><small id="reflectionPrivacy">仅保存在此设备</small><button id="reflectionSubmit" type="button">提交</button></div>
+ <textarea id="reflectionText" rows="3" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="reflectionHint"></textarea>
+ <div class="row"><button id="reflectionSubmit" type="button">提交</button></div>
  <div id="reflectionHint" role="status" aria-live="polite"></div>
 </section>
 
@@ -732,19 +735,27 @@ const listening=(()=>{
  }
  function valid(a){return !!a&&a===audio&&!a.error&&a.readyState>=1&&Number.isFinite(a.duration)&&a.duration>0}
  const drafts=new Map(),heard=new Set();
- const field=$('reflectionText'),hint=$('reflectionHint');
+ const field=$('reflectionText'),hint=$('reflectionHint'),submit=$('reflectionSubmit');
  const noteKey=i=>'mancmy:workplace-devotion:reflection:v1:genesis:'+(i+1)+':'+episodes[i].url;
  let saved=null;
+ const hasText=value=>!!value?.replace(/[\s\u200B-\u200F\u2060\uFEFF]/gu,'');
+ const submitted=()=>completed.has(current)&&hasText(saved);
+ function syncNote(){
+  const done=submitted(),value=field.value.trim(),blank=!hasText(value);
+  submit.disabled=done&&(blank||value===saved);
+  submit.textContent=!done?'提交':submit.disabled?'已提交':'保存修改';
+  hint.textContent=done&&blank?'领受不能为空，已保留上次提交。':''
+ }
  function showNote(i){
   try{saved=localStorage.getItem(noteKey(i))}catch{saved=null}
   field.value=drafts.get(i)??saved??'';
-  hint.textContent=drafts.has(i)?'尚未提交':saved!==null?'已保存在此设备':'听完最后两句并提交领受后，本篇才会标记为已完成。'
+  syncNote()
  }
  field.addEventListener('input',()=>{
   if(current<0)return;
   if(field.value===(saved??''))drafts.delete(current);
   else drafts.set(current,field.value);
-  hint.textContent=drafts.has(current)?'尚未提交':saved!==null?'已保存在此设备':''
+  syncNote()
  });
  window.addEventListener('devotion-before-update',e=>{
   if(drafts.size||document.activeElement===field||current>=0&&field.value!==(saved??''))e.preventDefault()
@@ -763,17 +774,18 @@ const listening=(()=>{
    if(!covered)return
   }
   heard.add(i);
-  if(!completed.has(i))hint.textContent='已听完最后两句，写下领受后即可提交。'
+  if(hint.textContent==='请先播放完整的最后两句，再提交领受。')hint.textContent=''
  }
- $('reflectionSubmit').addEventListener('click',()=>{
+ submit.addEventListener('click',()=>{
   const i=current,item=catalog.find(x=>x.i===i);
   if(!item)return;
   const value=field.value.trim();
-  if(!value.replace(/[\u200B-\u200F\u2060\uFEFF]/gu,'')){
+  if(submitted()&&value===saved)return;
+  if(!hasText(value)){
    hint.textContent='请先写下你今日的领受。';field.focus();return
   }
   checkTail(audio,i);
-  if(!heard.has(i)&&!(completed.has(i)&&saved!==null)){
+  if(!heard.has(i)&&!submitted()){
    hint.textContent='请先播放完整的最后两句，再提交领受。';return
   }
   const key=noteKey(i);
@@ -791,7 +803,8 @@ const listening=(()=>{
    hint.textContent='未能在此设备保存，请保留输入并检查浏览器储存空间。';return
   }
   drafts.delete(i);saved=value;field.value=value;
-  completed.add(i);render();hint.textContent='已提交领受，保存在此设备。'
+  if(!completed.has(i)){completed.add(i);render()}
+  syncNote()
  });
  function seek(a,target){
   if(!a||!valid(a)||!Number.isFinite(target))return;
