@@ -2,7 +2,7 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta name="devotion-build" content="202612201303">
+<meta name="devotion-build" content="202612201306">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://mancmy.com/workplace-devotion/; manifest-src https://mancmy.com/workplace-devotion/manifest.webmanifest; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src https://int9.bolcc.taipei; connect-src https://mancmy.com/workplace-devotion/index.html; base-uri 'none'; form-action 'none'">
@@ -170,7 +170,7 @@ body:not(.articleMode) #topic #reference{margin:0;font-size:.875rem}
 #reader #topic #title,#reader #topic #reference{color:#fff}
 body.articleMode[data-day] .player{margin-top:0;padding-block:var(--edge)}
 body.articleMode[data-day] .reading{margin-top:var(--space)}
-.articleMode #readingFrame{--pad:13px;margin-top:calc(var(--space) - 2px);padding-block:var(--pad);border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;height:max(12rem,calc(100dvh - var(--above,350px) - var(--space) - env(safe-area-inset-bottom)))}
+.articleMode #readingFrame{--pad:13px;margin-top:calc(var(--space) - 2px);padding-block:var(--pad);border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;height:max(12rem,calc(100dvh - var(--above,350px) - var(--space) - env(safe-area-inset-bottom)))}
 .articleMode #readingFrame #cueList{height:100%;min-height:0;border:none;overscroll-behavior-y:contain;background:none}
 .articleMode #cueList::before,.articleMode #cueList.tracking::before{height:0}
 .articleMode #cueList.tracking::after{height:calc(100% - 1em)}
@@ -253,6 +253,14 @@ body.articleMode[data-day] .reading{margin-top:var(--space)}
 #completion{display:flex;align-items:center;justify-content:center;margin:0;background:#e4ecdf;color:#193f36;border-radius:0 0 14px 14px;min-height:34px;padding:5px 10px;line-height:1.35;font-size:.875rem;font-weight:600;letter-spacing:.08em}
 #completion.done{background:#173f37;color:white;border-top:1px solid #ffffff35}
 @media(max-height:620px){#completion{min-height:29px;padding-block:4px}}
+#reflection{margin:var(--space) 0 24px;border-radius:20px;background:#f6f7f4;border:1px solid var(--line);padding:16px;color:var(--ink)}
+#reflectionLabel{display:block;font-weight:600;cursor:text}
+#reflectionText{display:block;width:100%;min-height:5.4rem;padding:8px 0;resize:vertical;border:none;background:transparent;color:inherit;font:inherit;font-size:max(16px,1rem);line-height:1.6}
+#reflectionText:focus-visible,#reflectionSubmit:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+#reflection .row{border-top:1px solid var(--line);margin-top:6px;padding-top:11px}
+#reflectionPrivacy,#reflectionHint{font-size:.86rem;color:var(--muted);line-height:1.5}
+#reflectionHint:not(:empty){margin-top:8px}
+#reflectionSubmit{background:#173f37;color:#fff;border:0;border-radius:24px;min-height:44px;padding:8px 24px;font-weight:600}
 </style>
 </head>
 <body>
@@ -371,6 +379,13 @@ body.articleMode[data-day] .reading{margin-top:var(--space)}
  <div id="readingFrame"><div id="cueList" tabindex="0" role="region" aria-label="本篇逐字稿"></div></div>
 </div>
 <span role="status" id="help" hidden></span></section>
+<section id="reflection" aria-labelledby="reflectionLabel">
+ <label id="reflectionLabel" for="reflectionText">写下你今日的领受</label>
+ <textarea id="reflectionText" rows="3" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="reflectionPrivacy reflectionHint"></textarea>
+ <div class="row"><small id="reflectionPrivacy">仅保存在此设备</small><button id="reflectionSubmit" type="button">提交</button></div>
+ <div id="reflectionHint" role="status" aria-live="polite"></div>
+</section>
+
 </section>
 </main>
 <script>
@@ -531,7 +546,7 @@ const daySync=(()=>{
   events.signal.addEventListener('abort',()=>sizes.disconnect(),{once:true});
   paint(true)
  }
- return {bind,close,display,get endOfSpeech(){return cues.length?cues[cues.length-1][1]/1000:null}}
+ return {bind,close,display,get tail(){return cues.slice(-2)}}
 })();
 
 function stop(){
@@ -688,7 +703,7 @@ window.addEventListener('popstate',restore);
 window.addEventListener('pagehide',stop);
 window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&current>=0)back()});
-// V8: reaching the end is a bookmark, not a measurement of listening.
+// Keep legacy completions. New completions require playback evidence and a local submission.
 const listening=(()=>{
  const catalog=episodes.flatMap((ep,i)=>ep.url?[{i,book:ep.book||'genesis',key:'mancmy:workplace-devotion:end:v1:'+(ep.book||'genesis')+':'+(i+1)+':'+ep.url}]:[]);
  const completed=new Set();
@@ -715,30 +730,76 @@ const listening=(()=>{
   try{for(const item of catalog)if(localStorage.getItem(item.key)==='1')completed.add(item.i)}catch{}
   render()
  }
- function valid(a){return a===audio&&!a.error&&a.readyState>=1&&Number.isFinite(a.duration)&&a.duration>0}
- function finish(a){
-  const item=catalog.find(x=>x.i===current);
-  if(!item||!valid(a)||completed.has(current))return;
-  completed.add(current);
-  try{localStorage.setItem(item.key,'1')}catch{}
-  render()
+ function valid(a){return !!a&&a===audio&&!a.error&&a.readyState>=1&&Number.isFinite(a.duration)&&a.duration>0}
+ const drafts=new Map(),heard=new Set();
+ const field=$('reflectionText'),hint=$('reflectionHint');
+ const noteKey=i=>'mancmy:workplace-devotion:reflection:v1:genesis:'+(i+1)+':'+episodes[i].url;
+ let saved=null;
+ function showNote(i){
+  try{saved=localStorage.getItem(noteKey(i))}catch{saved=null}
+  field.value=drafts.get(i)??saved??'';
+  hint.textContent=drafts.has(i)?'尚未提交':saved!==null?'已保存在此设备':'听完最后两句并提交领受后，本篇才会标记为已完成。'
  }
+ field.addEventListener('input',()=>{
+  if(current<0)return;
+  if(field.value===(saved??''))drafts.delete(current);
+  else drafts.set(current,field.value);
+  hint.textContent=drafts.has(current)?'尚未提交':saved!==null?'已保存在此设备':''
+ });
+ window.addEventListener('devotion-before-update',e=>{
+  if(drafts.size||document.activeElement===field||current>=0&&field.value!==(saved??''))e.preventDefault()
+ });
+ function checkTail(a,i){
+  if(i!==current||!valid(a)||a.seeking||heard.has(i))return;
+  const tail=daySync.tail;
+  if(tail.length!==2||a.currentTime*1000+1<tail[1][1])return;
+  // A seek alone never contributes to the browser's played intervals.
+  const ranges=a.played;
+  for(const [start,end] of tail){
+   let covered=false;
+   for(let j=0;j<ranges.length;j++){
+    if(ranges.start(j)*1000<=start+1&&ranges.end(j)*1000+1>=end){covered=true;break}
+   }
+   if(!covered)return
+  }
+  heard.add(i);
+  if(!completed.has(i))hint.textContent='已听完最后两句，写下领受后即可提交。'
+ }
+ $('reflectionSubmit').addEventListener('click',()=>{
+  const i=current,item=catalog.find(x=>x.i===i);
+  if(!item)return;
+  const value=field.value.trim();
+  if(!value.replace(/[\u200B-\u200F\u2060\uFEFF]/gu,'')){
+   hint.textContent='请先写下你今日的领受。';field.focus();return
+  }
+  checkTail(audio,i);
+  if(!heard.has(i)&&!(completed.has(i)&&saved!==null)){
+   hint.textContent='请先播放完整的最后两句，再提交领受。';return
+  }
+  const key=noteKey(i);
+  let wrote=false;
+  try{
+   if(localStorage.getItem(key)!==saved){hint.textContent='此篇在另一窗口已更新。已保留你的输入，没有覆盖原记录。';return}
+   localStorage.setItem(key,value);wrote=true;
+   if(localStorage.getItem(key)!==value)throw Error();
+   if(localStorage.getItem(item.key)!=='1')localStorage.setItem(item.key,'1');
+   if(localStorage.getItem(item.key)!=='1')throw Error()
+  }catch{
+   try{if(wrote&&localStorage.getItem(key)===value){
+    if(saved===null)localStorage.removeItem(key);else localStorage.setItem(key,saved)
+   }}catch{}
+   hint.textContent='未能在此设备保存，请保留输入并检查浏览器储存空间。';return
+  }
+  drafts.delete(i);saved=value;field.value=value;
+  completed.add(i);render();hint.textContent='已提交领受，保存在此设备。'
+ });
  function seek(a,target){
   if(!a||!valid(a)||!Number.isFinite(target))return;
-  a.currentTime=Math.max(0,Math.min(target,a.duration));
-  if(target>=a.duration)finish(a)
+  a.currentTime=Math.max(0,Math.min(target,a.duration))
  }
  function bind(a,i){
-  render();events=new AbortController();
-  const on=(name,fn)=>a.addEventListener(name,fn,{signal:events.signal});
-  on('ended',()=>{if(a.ended)finish(a)});
-  on('seeked',()=>{if(a.currentTime>=a.duration)finish(a)});
-  if(daySync.endOfSpeech!==null){
-   const check=()=>{
-    if(!a.paused&&!a.seeking&&a.readyState>=2&&a.currentTime>=daySync.endOfSpeech)finish(a)
-   };
-   on('timeupdate',check);on('playing',check)
-  }
+  render();showNote(i);events=new AbortController();
+  for(const event of ['timeupdate','pause','ended'])a.addEventListener(event,()=>checkTail(a,i),{signal:events.signal})
  }
  function close(){events?.abort();events=null}
  window.addEventListener('storage',e=>{if(catalog.some(x=>x.key===e.key)&&e.newValue==='1')read()});
