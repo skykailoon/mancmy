@@ -293,6 +293,28 @@ body.articleMode[data-day] .reading{margin-top:var(--space)}
 #completion{overflow-wrap:anywhere}
 
 .player[hidden],#reflection[hidden],#completion[hidden]{display:none!important}.day .stage{color:#74501f;font-size:.82rem;line-height:1.5;margin-top:auto}.day.completed .stage{color:inherit}.day{min-width:0;overflow-wrap:anywhere}.shelfHead button{min-height:44px}.secondLine::before{content:" · "}@media(max-width:620px){.secondLine{display:block}.secondLine::before{content:none}.groupNames{max-width:100%;font-size:clamp(.72rem,3.45vw,.91rem)}}
+
+/* UI-1231: compact reading-rate headers and distinct covenant shelves. */
+#overview,#shelf,#collections,#books{min-width:0}
+#totalRate,#covenantRate,.bookPanel .rate{padding:11px 15px;margin:0 0 12px}
+.bookPanel .rate{margin-top:12px}
+#totalRate progress,.bookPanel .rate progress{display:none}
+#collections{gap:clamp(10px,1.8svh,15px)}
+#collections .bookCard{min-height:clamp(175px,34svh,390px);padding:18px clamp(17px,5.6%,42px);box-sizing:border-box}
+#collections .bookTitle{font-size:clamp(2.1rem,9vw,3.7rem)}
+#overview #group-1{--sky:#163e36;--forest:#fff1d0;align-items:flex-end;text-align:right;padding-right:11%}
+#overview #group-1 .art{right:auto;left:0;top:0;bottom:auto;height:100%;transform:scaleX(-1);mask-image:linear-gradient(to right,transparent,#000 41%)}
+#overview #group-1::before{background:linear-gradient(270deg,#163e36 8%,#163e368f 48%,transparent 83%)}
+#shelf.covenant-nt #covenantRate{background:#dceae1;color:#173f36}
+#books .nt{display:grid;grid-template-columns:minmax(90px,42%) minmax(0,1fr);justify-items:end;align-items:center;min-height:112px;padding:0 clamp(16px,7%,45px) 0 0;text-align:right;background:linear-gradient(100deg,var(--nt-background),#eaf0e1 64%);color:#173e36;--nt-background:#c8d9bd;--hill:#3a735d}
+#books .nt::before{display:none}
+#books .ntArt{width:100%;height:112px;align-self:end;justify-self:start;overflow:hidden;mask-image:linear-gradient(90deg,#000 75%,transparent)}
+#books .nt .bookTitle{max-width:100%;white-space:nowrap;letter-spacing:.035em;font-size:clamp(1.3rem,6.3vw,2rem)}
+#books #book-7{--nt-background:#c1ddd5;--hill:#37756b}
+#books #book-8{--nt-background:#e0dcc0;--hill:#6d7856}
+#books #book-9{--nt-background:#cbdadf;--hill:#486980}
+#books #book-10{--nt-background:#ddd6c9;--hill:#74664b}
+@media(max-width:359px){#totalRate,#covenantRate,.bookPanel .rate{padding:9px 12px}}
 </style>
 </head>
 <body>
@@ -300,7 +322,7 @@ body.articleMode[data-day] .reading{margin-top:var(--space)}
 <main>
 <section id="home">
 <header><div class="brand" role="heading" aria-level="1"><svg viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 11q7-1 13 4 6-5 13-4v15q-6-1-13 3-7-4-13-3zM15 15v14M4 6l2 1m18 0 2-1M15 1v4M8 11a7 7 0 0 1 14 0"/></svg>职场灵修</div></header>
-<div id="overview"><div class="rate" id="totalRate"><div class="row"><strong>十卷总阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="十卷总阅读率"></progress></div><p id="basis">阅读率按可听读的篇目计算。新增逐字稿仍在听校，请以原音为准。</p><nav id="collections" aria-label="选择旧约或新约"><button type="button" id="group-0" class="bookCard group" data-group="0"><svg class="art" viewBox="0 0 760 240" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<div id="overview"><div class="rate" id="totalRate"><div class="row"><strong>十卷阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="十卷阅读率"></progress></div><nav id="collections" aria-label="选择旧约或新约"><button type="button" id="group-0" class="bookCard group" data-group="0"><svg class="art" viewBox="0 0 760 240" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
 <defs>
 <g id="old-cedar"><path d="M-2 0L-1-33H1L2 0" fill="#243f32"/><path d="M0-81C-3-72-12-46-9-25Q-7-11 0-9Q12-14 9-36Q7-61 0-81" fill="#214e42"/><path d="M0-74Q-8-34-3-18L0-16Z" fill="#456854"/></g>
 <pattern id="old-grain" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><line x1="0" y1="0" x2="0" y2="5" stroke="#fff3cd" stroke-opacity=".26" stroke-width="1.5"/></pattern>
@@ -318,7 +340,7 @@ body.articleMode[data-day] .reading{margin-top:var(--space)}
 <g transform="translate(694 187) scale(.96)"><use href="#old-cedar"/></g><g transform="translate(716 181) scale(1.3)"><use href="#old-cedar"/></g><g transform="translate(740 178) scale(.71)"><use href="#old-cedar"/></g>
 <path fill="#183f37" d="M0 179Q167 232 266 217T471 240H0ZM587 240Q696 173 760 177V240Z"/>
 <g class="birds" stroke="#315547" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M491 65q7-2 12 4 3-7 12-8M524 44q6-1 10 4 3-6 10-7M484 38q5 0 8 3 3-6 8-5"/></g>
-</svg><span class="bookTitle">旧约</span><span class="groupNames">创世记 · 出埃及记 · 利未记<span class="secondLine">民数记 · 申命记</span></span></button><button type="button" id="group-1" class="bookCard group" data-group="1"><svg class="art" viewBox="0 0 760 240" aria-hidden="true"><circle fill="#e4af5e" cx="618" cy="73" r="44"/>
+</svg><span class="bookTitle">旧约</span></button><button type="button" id="group-1" class="bookCard group" data-group="1"><svg class="art" viewBox="0 0 760 240" aria-hidden="true"><circle fill="#e4af5e" cx="618" cy="73" r="44"/>
 <path fill="#f4f1d7" d="M412 85h47q19-18 34 0h63l-50 5H400zM595 94h47q17-12 33 0h58l-77 5z"/>
 <path fill="#9cb899" d="M0 186L342 134L437 146L517 95L615 149L681 101L760 132V240H0Z"/>
 <path fill="#6b9e90" d="M0 174Q250 106 492 165Q564 177 760 110V240H0Z"/>
@@ -326,7 +348,7 @@ body.articleMode[data-day] .reading{margin-top:var(--space)}
 <path fill="#f6edc3" d="M526 240Q687 203 578 192T606 166Q524 185 615 187T636 240Z"/>
 <path fill="#3e796a" d="M0 174Q310 155 531 240H0ZM586 240Q702 172 760 173V240Z"/>
 <g transform="translate(698 201) scale(1.15)"><use href="#new-cedar"/></g><g transform="translate(727 193) scale(.83)"><use href="#new-cedar"/></g>
-<path fill="#215446" d="M0 218Q296 180 404 240H0ZM613 240Q719 191 760 205V240Z"/><path fill="url(#new-grain)" d="M0 176H760V240H0Z"/></svg><span class="bookTitle">新约</span><span class="groupNames">马太福音 · 马可福音 · 路加福音<span class="secondLine">约翰福音 · 使徒行传</span></span></button></nav></div><div id="shelf" hidden><div class="row shelfHead"><button id="toOverview" type="button">‹ 返回总览</button><h2 id="collectionName" tabindex="-1"></h2></div><div id="books"><section class="volume">
+<path fill="#215446" d="M0 218Q296 180 404 240H0ZM613 240Q719 191 760 205V240Z"/><path fill="url(#new-grain)" d="M0 176H760V240H0Z"/></svg><span class="bookTitle">新约</span></button></nav></div><div id="shelf" hidden><div class="row shelfHead"><button id="toOverview" type="button">‹ 返回总览</button><h2 id="collectionName" tabindex="-1"></h2></div><div id="covenantRate" class="rate"><div class="row"><strong>五卷阅读率</strong><span class="count" aria-live="polite"></span></div></div><div id="books"><section class="volume">
 <h2><button type="button" class="bookCard" id="book-1" data-book="1" aria-expanded="false" aria-controls="panel-1">
 <svg class="art" viewBox="0 0 760 240" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
 <defs>
@@ -346,9 +368,9 @@ body.articleMode[data-day] .reading{margin-top:var(--space)}
 <g transform="translate(694 187) scale(.96)"><use href="#cedar"/></g><g transform="translate(716 181) scale(1.3)"><use href="#cedar"/></g><g transform="translate(740 178) scale(.71)"><use href="#cedar"/></g>
 <path fill="#183f37" d="M0 179Q167 232 266 217T471 240H0ZM587 240Q696 173 760 177V240Z"/>
 <g class="birds" stroke="#315547" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M491 65q7-2 12 4 3-7 12-8M524 44q6-1 10 4 3-6 10-7M484 38q5 0 8 3 3-6 8-5"/></g>
-</svg><span class="bookTitle">创世记</span><span class="shelfRate" id="summary-1"></span>
+</svg><span class="bookTitle">创世记</span>
 </button></h2>
-<div id="panel-1" role="region" aria-labelledby="book-1" class="bookPanel" hidden><div class="rate" id="genRate"><div class="row"><strong>创世记阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="创世记阅读率"></progress></div>
+<div id="panel-1" role="region" aria-labelledby="book-1" class="bookPanel" hidden><div class="rate" id="genRate"><div class="row"><strong>阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="创世记阅读率"></progress></div>
 <div id="days"></div>
 </div>
 </section>
@@ -362,9 +384,9 @@ body.articleMode[data-day] .reading{margin-top:var(--space)}
 <path fill="#ac633e" d="M0 240V208Q328 160 481 192T760 157V240Z"/>
 <path fill="#fff0bf" d="M536 240Q641 215 555 193T606 158Q541 181 578 188T607 240Z"/>
 <path fill="#784531" d="M0 184Q374 170 490 240H0ZM625 240Q687 185 760 190V240Z"/>
-<path d="M442 113l28-24 19 13-18-6-5 11-6-4z" fill="#ffde9f"/><path fill="url(#grain)" d="M0 176H760V240H0Z"/></svg><span class="bookTitle">出埃及记</span><span class="shelfRate" id="summary-2"></span>
+<path d="M442 113l28-24 19 13-18-6-5 11-6-4z" fill="#ffde9f"/><path fill="url(#grain)" d="M0 176H760V240H0Z"/></svg><span class="bookTitle">出埃及记</span>
 </button></h2>
-<div id="panel-2" role="region" aria-labelledby="book-2" class="bookPanel" hidden><div class="rate" id="exRate"><div class="row"><strong>出埃及记阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="出埃及记阅读率"></progress></div><div id="exDays"></div></div>
+<div id="panel-2" role="region" aria-labelledby="book-2" class="bookPanel" hidden><div class="rate" id="exRate"><div class="row"><strong>阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="出埃及记阅读率"></progress></div><div id="exDays"></div></div>
 </section>
 <section class="volume">
 <h2><button type="button" class="bookCard" id="book-3" data-book="3" aria-expanded="false" aria-controls="panel-3">
@@ -380,9 +402,9 @@ body.articleMode[data-day] .reading{margin-top:var(--space)}
 <path fill="#f2c989" d="M479 178l-13 6 68-83zM602 184l25 2-93-85z"/>
 <path fill="#824c46" d="M0 220Q302 178 476 211T760 186V240H0Z"/>
 <path fill="#573938" d="M490 240Q612 206 760 211V240Z"/>
-<g fill="none" stroke="#874940" stroke-width="3"><path d="M494 61q9-3 14 5 6-9 14-8M454 79q8-4 13 4 4-7 12-6"/></g><path fill="url(#grain)" d="M0 176H760V240H0Z"/></svg><span class="bookTitle">利未记</span><span class="shelfRate" id="summary-3"></span>
+<g fill="none" stroke="#874940" stroke-width="3"><path d="M494 61q9-3 14 5 6-9 14-8M454 79q8-4 13 4 4-7 12-6"/></g><path fill="url(#grain)" d="M0 176H760V240H0Z"/></svg><span class="bookTitle">利未记</span>
 </button></h2>
-<div id="panel-3" role="region" aria-labelledby="book-3" class="bookPanel" hidden><div class="rate" id="leviticusRate"><div class="row"><strong>利未记阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="利未记阅读率"></progress></div><div id="leviticusDays"></div></div>
+<div id="panel-3" role="region" aria-labelledby="book-3" class="bookPanel" hidden><div class="rate" id="leviticusRate"><div class="row"><strong>阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="利未记阅读率"></progress></div><div id="leviticusDays"></div></div>
 </section>
 <section class="volume">
 <h2><button type="button" class="bookCard" id="book-4" data-book="4" aria-expanded="false" aria-controls="panel-4">
@@ -394,9 +416,9 @@ body.articleMode[data-day] .reading{margin-top:var(--space)}
 <path fill="#456375" d="M0 234Q317 190 522 190T760 166V240H0Z"/>
 <g fill="#f6ca8e"><path d="M453 190l24-29 24 29zM544 207l31-39 31 39zM627 184l20-27 23 27z"/></g>
 <path fill="#334f62" d="M477 161l17 1 27 26-20 2zM575 168l26 1 34 33-29 5zM647 157l18 2 23 23-18 2z"/>
-<path fill="#273f56" d="M0 184Q320 162 577 240H0ZM567 240Q716 192 760 189V240Z"/><path fill="url(#grain)" d="M0 176H760V240H0Z"/></svg><span class="bookTitle">民数记</span><span class="shelfRate" id="summary-4"></span>
+<path fill="#273f56" d="M0 184Q320 162 577 240H0ZM567 240Q716 192 760 189V240Z"/><path fill="url(#grain)" d="M0 176H760V240H0Z"/></svg><span class="bookTitle">民数记</span>
 </button></h2>
-<div id="panel-4" role="region" aria-labelledby="book-4" class="bookPanel" hidden><div class="rate" id="numbersRate"><div class="row"><strong>民数记阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="民数记阅读率"></progress></div><div id="numbersDays"></div></div>
+<div id="panel-4" role="region" aria-labelledby="book-4" class="bookPanel" hidden><div class="rate" id="numbersRate"><div class="row"><strong>阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="民数记阅读率"></progress></div><div id="numbersDays"></div></div>
 </section>
 <section class="volume">
 <h2><button type="button" class="bookCard" id="book-5" data-book="5" aria-expanded="false" aria-controls="panel-5">
@@ -408,10 +430,10 @@ body.articleMode[data-day] .reading{margin-top:var(--space)}
 <path fill="#f6edc3" d="M526 240Q687 203 578 192T606 166Q524 185 615 187T636 240Z"/>
 <path fill="#3e796a" d="M0 174Q310 155 531 240H0ZM586 240Q702 172 760 173V240Z"/>
 <g transform="translate(698 201) scale(1.15)"><use href="#cedar"/></g><g transform="translate(727 193) scale(.83)"><use href="#cedar"/></g>
-<path fill="#215446" d="M0 218Q296 180 404 240H0ZM613 240Q719 191 760 205V240Z"/><path fill="url(#grain)" d="M0 176H760V240H0Z"/></svg><span class="bookTitle">申命记</span><span class="shelfRate" id="summary-5"></span>
+<path fill="#215446" d="M0 218Q296 180 404 240H0ZM613 240Q719 191 760 205V240Z"/><path fill="url(#grain)" d="M0 176H760V240H0Z"/></svg><span class="bookTitle">申命记</span>
 </button></h2>
-<div id="panel-5" role="region" aria-labelledby="book-5" class="bookPanel" hidden><div class="rate" id="deuteronomyRate"><div class="row"><strong>申命记阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="申命记阅读率"></progress></div><div id="deuteronomyDays"></div></div>
-</section><section class="volume"><h2><button class="bookCard nt" id="book-6" aria-expanded="false" aria-controls="panel-6"><span class="bookTitle">马太福音</span><span class="shelfRate" id="summary-6"></span></button></h2><div class="bookPanel" role="region" aria-labelledby="book-6" id="panel-6" hidden><div class="rate" id="matthewRate"><div class="row"><strong>马太福音阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="马太福音阅读率"></progress></div><div id="matthewDays"></div></div></section><section class="volume"><h2><button class="bookCard nt" id="book-7" aria-expanded="false" aria-controls="panel-7"><span class="bookTitle">马可福音</span><span class="shelfRate" id="summary-7"></span></button></h2><div class="bookPanel" role="region" aria-labelledby="book-7" id="panel-7" hidden><div class="rate" id="markRate"><div class="row"><strong>马可福音阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="马可福音阅读率"></progress></div><div id="markDays"></div></div></section><section class="volume"><h2><button class="bookCard nt" id="book-8" aria-expanded="false" aria-controls="panel-8"><span class="bookTitle">路加福音</span><span class="shelfRate" id="summary-8"></span></button></h2><div class="bookPanel" role="region" aria-labelledby="book-8" id="panel-8" hidden><div class="rate" id="lukeRate"><div class="row"><strong>路加福音阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="路加福音阅读率"></progress></div><div id="lukeDays"></div></div></section><section class="volume"><h2><button class="bookCard nt" id="book-9" aria-expanded="false" aria-controls="panel-9"><span class="bookTitle">约翰福音</span><span class="shelfRate" id="summary-9"></span></button></h2><div class="bookPanel" role="region" aria-labelledby="book-9" id="panel-9" hidden><div class="rate" id="johnRate"><div class="row"><strong>约翰福音阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="约翰福音阅读率"></progress></div><div id="johnDays"></div></div></section><section class="volume"><h2><button class="bookCard nt" id="book-10" aria-expanded="false" aria-controls="panel-10"><span class="bookTitle">使徒行传</span><span class="shelfRate" id="summary-10"></span></button></h2><div class="bookPanel" role="region" aria-labelledby="book-10" id="panel-10" hidden><div class="rate" id="actsRate"><div class="row"><strong>使徒行传阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="使徒行传阅读率"></progress></div><div id="actsDays"></div></div></section></div></div>
+<div id="panel-5" role="region" aria-labelledby="book-5" class="bookPanel" hidden><div class="rate" id="deuteronomyRate"><div class="row"><strong>阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="申命记阅读率"></progress></div><div id="deuteronomyDays"></div></div>
+</section><section class="volume"><h2><button class="bookCard nt" id="book-6" aria-expanded="false" aria-controls="panel-6"><svg class="ntArt" viewBox="0 0 154 120" aria-hidden="true"><circle cx="52" cy="35" r="20" fill="#efd291"/><path d="M2 96Q30 38 66 65Q96 13 152 81V120H0Z" fill="var(--hill)"/><path d="M-8 109Q44 70 80 96T162 84" fill="none" stroke="#fff5d8" stroke-width="2" opacity=".65"/></svg><span class="bookTitle">马太福音</span></button></h2><div class="bookPanel" role="region" aria-labelledby="book-6" id="panel-6" hidden><div class="rate" id="matthewRate"><div class="row"><strong>阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="马太福音阅读率"></progress></div><div id="matthewDays"></div></div></section><section class="volume"><h2><button class="bookCard nt" id="book-7" aria-expanded="false" aria-controls="panel-7"><svg class="ntArt" viewBox="0 0 154 120" aria-hidden="true"><circle cx="60" cy="40" r="23" fill="#efd291"/><path d="M0 84Q36 43 77 72T153 58V120H0Z" fill="var(--hill)"/><path d="M-8 109Q44 70 80 96T162 84" fill="none" stroke="#fff5d8" stroke-width="2" opacity=".65"/></svg><span class="bookTitle">马可福音</span></button></h2><div class="bookPanel" role="region" aria-labelledby="book-7" id="panel-7" hidden><div class="rate" id="markRate"><div class="row"><strong>阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="马可福音阅读率"></progress></div><div id="markDays"></div></div></section><section class="volume"><h2><button class="bookCard nt" id="book-8" aria-expanded="false" aria-controls="panel-8"><svg class="ntArt" viewBox="0 0 154 120" aria-hidden="true"><circle cx="68" cy="45" r="26" fill="#efd291"/><path d="M0 85C41 49 87 97 152 38V120H0Z" fill="var(--hill)"/><path d="M-8 109Q44 70 80 96T162 84" fill="none" stroke="#fff5d8" stroke-width="2" opacity=".65"/></svg><span class="bookTitle">路加福音</span></button></h2><div class="bookPanel" role="region" aria-labelledby="book-8" id="panel-8" hidden><div class="rate" id="lukeRate"><div class="row"><strong>阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="路加福音阅读率"></progress></div><div id="lukeDays"></div></div></section><section class="volume"><h2><button class="bookCard nt" id="book-9" aria-expanded="false" aria-controls="panel-9"><svg class="ntArt" viewBox="0 0 154 120" aria-hidden="true"><circle cx="76" cy="35" r="20" fill="#efd291"/><path d="M0 90Q43 36 77 73Q116 38 153 62V120H0Z" fill="var(--hill)"/><path d="M-8 109Q44 70 80 96T162 84" fill="none" stroke="#fff5d8" stroke-width="2" opacity=".65"/></svg><span class="bookTitle">约翰福音</span></button></h2><div class="bookPanel" role="region" aria-labelledby="book-9" id="panel-9" hidden><div class="rate" id="johnRate"><div class="row"><strong>阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="约翰福音阅读率"></progress></div><div id="johnDays"></div></div></section><section class="volume"><h2><button class="bookCard nt" id="book-10" aria-expanded="false" aria-controls="panel-10"><svg class="ntArt" viewBox="0 0 154 120" aria-hidden="true"><circle cx="84" cy="40" r="23" fill="#efd291"/><path d="M0 96Q39 56 70 73Q105 45 153 43V120H0Z" fill="var(--hill)"/><path d="M-8 109Q44 70 80 96T162 84" fill="none" stroke="#fff5d8" stroke-width="2" opacity=".65"/></svg><span class="bookTitle">使徒行传</span></button></h2><div class="bookPanel" role="region" aria-labelledby="book-10" id="panel-10" hidden><div class="rate" id="actsRate"><div class="row"><strong>阅读率</strong><span class="count" aria-live="polite"></span></div><progress aria-label="使徒行传阅读率"></progress></div><div id="actsDays"></div></div></section></div></div>
 <footer><div class="row source"><span>音频来自台北灵粮堂</span><a href="https://www.breadoflife.taipei/work-spirituali/" target="_blank" rel="noopener noreferrer">查看官方目录 ↗</a></div></footer>
 </section>
 <section id="reader" hidden>
@@ -703,6 +725,8 @@ const library=(()=>{
   const prior=section;section=group;expanded=book;
   $('overview').hidden=group>=0;$('shelf').hidden=group<0;
   $('collectionName').textContent=['旧约','新约'][group]||'';
+  $('shelf').classList.toggle('covenant-nt',group===1);
+  listening.renderCovenantRate(group);
   volumes.forEach((el,i)=>{
    el.hidden=Math.floor(i/5)!==group;
    if(i<keys.length){
@@ -739,7 +763,7 @@ const library=(()=>{
   if(history.state?.group===section)history.back();
   else {history.replaceState(null,'',location.href.split('#')[0]);show(-1,0,true)}
  };
- return {show,restoreDay(i){
+ return {show,activeSection:()=>section,restoreDay(i){
   const id=keys.indexOf(bookKey(i))+1;
   show(id<=5?0:1,id);
   const day=daysEl(i).children[dayNo(i)-1];
@@ -863,18 +887,20 @@ const listening=(()=>{
  const catalog=episodes.flatMap((ep,i)=>isReady(i)?[{i,book:bookKey(i),key:'mancmy:workplace-devotion:end:v1:'+suffix(i)}]:[]);
  const completed=new Set();
  let events;
+ function renderCovenantRate(group,sets=keys.map(key=>catalog.filter(x=>x.book===key))){
+  if(group!==0&&group!==1)return;
+  const items=sets.slice(group*5,group*5+5).flat();
+  const n=items.filter(x=>completed.has(x.i)).length;
+  $('covenantRate').querySelector('.count').textContent=(items.length?Math.floor(n*100/items.length):0)+'%';
+ }
  function render(){
   const sets=keys.map(key=>catalog.filter(x=>x.book===key));
-  groupNames.forEach((name,k)=>{
-   const items=sets[k]||[], n=items.filter(x=>completed.has(x.i)).length;
-   const rate=items.length?Math.floor(n*100/items.length)+'% · '+n+' / '+items.length+' 篇':'待审 · '+sizes[k]+' 篇';
-   $('summary-'+(k+1)).textContent='阅读率　'+rate;
-  });
+  renderCovenantRate(library.activeSection(),sets);
   for(const [id,items] of [['totalRate',catalog],...['genRate','exRate','leviticusRate','numbersRate','deuteronomyRate','matthewRate','markRate','lukeRate','johnRate','actsRate'].map((id,n)=>[id,sets[n]])]){
    const box=$(id),bar=box.querySelector('progress'),number=box.querySelector('.count');
    const total=items.length,n=items.filter(x=>completed.has(x.i)).length;
    bar.hidden=!total;bar.max=total||1;bar.value=n;
-   const str=total?Math.floor(n*100/total)+'% · '+n+' / '+total+' 篇':'暂无可读篇目';
+   const str=(total?Math.floor(n*100/total):0)+'%';
    if(number.textContent!==str)number.textContent=str
   }
   for(const {i} of catalog){
@@ -975,7 +1001,7 @@ const listening=(()=>{
  function close(){events?.abort();events=null}
  window.addEventListener('storage',e=>{if(catalog.some(x=>x.key===e.key)&&e.newValue==='1')read()});
  window.addEventListener('pageshow',read);
- return {read,bind,close,seek}
+ return {read,bind,close,seek,renderCovenantRate}
 })();
 episodes.forEach((d,i)=>{
  const btn=document.createElement('button');btn.className='day';
