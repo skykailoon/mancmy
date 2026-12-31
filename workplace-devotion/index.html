@@ -316,15 +316,18 @@ body.articleMode[data-day] .reading{margin-top:var(--space)}
 #books #book-10{--nt-background:#ddd6c9;--hill:#74664b}
 @media(max-width:359px){#totalRate,#covenantRate,.bookPanel .rate{padding:9px 12px}}
 
-#openingSplash{position:fixed;inset:0;z-index:2147483000;display:grid;place-content:center;justify-items:center;gap:15px;background:var(--bg,#f7f4eb);color:#173f36;text-align:center}
+#openingSplash{position:fixed;inset:0;z-index:2147483000;display:grid;place-content:center;color:#173f36;overflow:hidden}
+#openingBackdrop{position:absolute;inset:0;background:var(--bg,#f7f4eb)}
+#openingBrand{position:relative;display:flex;align-items:center;gap:clamp(8px,2.8vw,15px);white-space:nowrap;transform-origin:top left}
+.opening-brand-in-flight #home header .brand{visibility:hidden}
 #openingSplash[hidden]{display:none}
-#openingSplash svg{width:62px;height:66px}
-#openingSplash strong{font-size:clamp(1.7rem,7vw,2.55rem);letter-spacing:.10em}
+#openingBrand svg{width:clamp(42px,13vw,62px);height:auto;flex:none}
+#openingBrand strong{font-size:clamp(1.7rem,7vw,2.55rem);letter-spacing:.10em}
 </style>
 </head>
 <body>
 <script id="episodes" type="application/json">[{"title": "秩序的恢愎", "ref": "创世记 1:1~25", "url": "https://int9.bolcc.taipei/QT/Fistline/559120812.mp3", "text": ""}, {"title": "作工的报答", "ref": "创世记 1:26~28", "url": "https://int9.bolcc.taipei/QT/Fistline/559120813.mp3", "text": ""}, {"title": "从创世记看时间管理", "ref": "创世记 1:14, 16", "url": "https://int9.bolcc.taipei/QT/Fistline/559120814.mp3", "text": ""}, {"title": "找到工作的核心价值", "ref": "创世记 2:19~20", "url": "https://int9.bolcc.taipei/QT/Fistline/559120815.mp3", "text": ""}, {"title": "神为亚当造夏娃", "ref": "创世记 2:21~24", "url": "https://int9.bolcc.taipei/QT/Fistline/559120818.mp3", "text": ""}, {"title": "得胜的后裔", "ref": "创世记 3", "url": "https://int9.bolcc.taipei/QT/Fistline/559131215.wav", "text": ""}, {"title": "工作的优先次序", "ref": "创世记 3:1~13", "url": "https://int9.bolcc.taipei/QT/Fistline/559120816.mp3", "text": ""}, {"title": "在工作中重返荣耀", "ref": "创世记 3:14~19", "url": "https://int9.bolcc.taipei/QT/Fistline/559120817.mp3", "text": ""}, {"title": "蒙神喜悦", "ref": "创世记 4:1~16", "url": "https://int9.bolcc.taipei/QT/Fistline/559120819.mp3", "text": ""}, {"title": "文明与竞争", "ref": "创世记 4:17~24", "url": "https://int9.bolcc.taipei/QT/Fistline/559120820.mp3", "text": ""}, {"title": "处理怒气", "ref": "创世记 4:5~6", "url": "https://int9.bolcc.taipei/QT/Fistline/559120821.mp3", "text": ""}, {"title": "与神同行", "ref": "创世记 4:25", "url": "https://int9.bolcc.taipei/QT/Fistline/559120822.mp3", "text": ""}, {"title": "神所吩咐的", "ref": "创世记 6", "url": "https://int9.bolcc.taipei/QT/Fistline/559120823.mp3", "text": ""}, {"title": "在职场筑坛", "ref": "创世记 8", "url": "https://int9.bolcc.taipei/QT/Fistline/559120824.mp3", "text": ""}, {"title": "尊荣父母", "ref": "创世记 9", "url": "https://int9.bolcc.taipei/QT/Fistline/559120825.mp3", "text": ""}, {"title": "神与我们立约", "ref": "创世记 9", "url": "https://int9.bolcc.taipei/QT/Fistline/559120826.mp3", "text": ""}, {"title": "巴别塔", "ref": "创世记 11", "url": "https://int9.bolcc.taipei/QT/Fistline/559120827.mp3", "text": ""}, {"title": "属灵的GPS", "ref": "创世记 12", "url": "https://int9.bolcc.taipei/QT/Fistline/559120828.mp3", "text": ""}, {"title": "亚伯拉罕使万国得福", "ref": "创世记 12", "url": "https://int9.bolcc.taipei/QT/Fistline/559120829.mp3", "text": ""}, {"title": "亚伯兰所筑的坛", "ref": "创世记 12,13", "url": "https://int9.bolcc.taipei/QT/Fistline/559120831.mp3", "text": ""}, {"title": "家庭关系", "ref": "创世记 12", "url": "https://int9.bolcc.taipei/QT/Fistline/559120901.mp3", "text": ""}, {"title": "争竞及竞争", "ref": "创世记 13", "url": "https://int9.bolcc.taipei/QT/Fistline/559120830.mp3", "text": ""}, {"title": "318团队", "ref": "创世记 14:1~16", "url": "https://int9.bolcc.taipei/QT/Fistline/559120902.mp3", "text": ""}, {"title": "十分之一的奥秘", "ref": "创世记 14", "url": "https://int9.bolcc.taipei/QT/Fistline/559120903.mp3", "text": ""}, {"title": "一根鞋带", "ref": "创世记 14", "url": "https://int9.bolcc.taipei/QT/Fistline/559120904.mp3", "text": ""}, {"title": "异象", "ref": "创世记 15", "url": "https://int9.bolcc.taipei/QT/Fistline/559120905.mp3", "text": ""}, {"title": "盟约", "ref": "创世记 15", "url": "https://int9.bolcc.taipei/QT/Fistline/559120906.mp3", "text": ""}, {"title": "盟约成就的时间", "ref": "创世记 15", "url": "https://int9.bolcc.taipei/QT/Fistline/559120907.mp3", "text": ""}, {"title": "小三夏甲", "ref": "创世记 16", "url": "https://int9.bolcc.taipei/QT/Fistline/559120908.mp3", "text": ""}, {"title": "看顾人的神", "ref": "创世记 16", "url": "https://int9.bolcc.taipei/QT/Fistline/559120909.mp3", "text": ""}, {"title": "完全人", "ref": "创世记 17", "url": "https://int9.bolcc.taipei/QT/Fistline/559120910.mp3", "text": ""}, {"title": "接待的艺术", "ref": "创世记 18", "url": "https://int9.bolcc.taipei/QT/Fistline/559120911.mp3", "text": ""}, {"title": "上帝的朋友", "ref": "创世记 18", "url": "https://int9.bolcc.taipei/QT/Fistline/559120912.mp3", "text": ""}, {"title": "罗得", "ref": "创世记 19", "url": "https://int9.bolcc.taipei/QT/Fistline/559120914.mp3", "text": ""}, {"title": "所多瑪", "ref": "创世记 19", "url": "https://int9.bolcc.taipei/QT/Fistline/559120913.mp3", "text": ""}, {"title": "圣洁的家庭生活", "ref": "创世记 19", "url": "https://int9.bolcc.taipei/QT/Fistline/559120915.mp3", "text": ""}, {"title": "外力介入", "ref": "创世记 20:", "url": "https://int9.bolcc.taipei/QT/Fistline/559120916.mp3", "text": ""}, {"title": "忍耐等候喜笑", "ref": "创世记 21", "url": "https://int9.bolcc.taipei/QT/Fistline/559120917.mp3", "text": ""}, {"title": "赐兴盛的神", "ref": "创世记 21", "url": "https://int9.bolcc.taipei/QT/Fistline/559120918.mp3", "text": ""}, {"title": "得着仇敌的城门", "ref": "创世记 22", "url": "https://int9.bolcc.taipei/QT/Fistline/559131216.wav", "text": ""}, {"title": "得失之间", "ref": "创世记 22", "url": "https://int9.bolcc.taipei/QT/Fistline/559120919.mp3", "text": ""}, {"title": "得胜DNA", "ref": "创世记 22", "url": "https://int9.bolcc.taipei/QT/Fistline/559120920.mp3", "text": ""}, {"title": "界限", "ref": "创世记 23", "url": "https://int9.bolcc.taipei/QT/Fistline/559120921.mp3", "text": ""}, {"title": "为孩子祷告", "ref": "创世记 24", "url": "https://int9.bolcc.taipei/QT/Fistline/559120922.mp3", "text": ""}, {"title": "上帝的恩典慈爱", "ref": "创世记 24", "url": "https://int9.bolcc.taipei/QT/Fistline/559120923.mp3", "text": ""}, {"title": "使命必达", "ref": "创世记 24", "url": "https://int9.bolcc.taipei/QT/Fistline/559120924.mp3", "text": ""}, {"title": "机会之门", "ref": "创世记 24", "url": "https://int9.bolcc.taipei/QT/Fistline/559120925.mp3", "text": ""}, {"title": "一场探险", "ref": "创世记 24", "url": "https://int9.bolcc.taipei/QT/Fistline/559120926.mp3", "text": ""}, {"title": "分配", "ref": "创世记 25", "url": "https://int9.bolcc.taipei/QT/Fistline/559120927.mp3", "text": ""}, {"title": "弟兄之情谊", "ref": "创世记 25", "url": "https://int9.bolcc.taipei/QT/Fistline/559120928.mp3", "text": ""}, {"title": "偏爱的影响", "ref": "创世记 25", "url": "https://int9.bolcc.taipei/QT/Fistline/559120929.mp3", "text": ""}, {"title": "长子的传承", "ref": "创世记 26", "url": "https://int9.bolcc.taipei/QT/Fistline/559120930.mp3", "text": ""}, {"title": "蒙福的一群", "ref": "创世记 26", "url": "https://int9.bolcc.taipei/QT/Fistline/559121001.mp3", "text": ""}, {"title": "骗来的祝福", "ref": "创世记 27", "url": "https://int9.bolcc.taipei/QT/Fistline/559121002.mp3", "text": ""}, {"title": "得着全备的祝福", "ref": "创世记 28", "url": "https://int9.bolcc.taipei/QT/Fistline/559121003.mp3", "text": ""}, {"title": "以神的信实为粮", "ref": "创世记 29", "url": "https://int9.bolcc.taipei/QT/Fistline/559121004.mp3", "text": ""}, {"title": "家产的传承", "ref": "创世记 30", "url": "https://int9.bolcc.taipei/QT/Fistline/559121006.mp3", "text": ""}, {"title": "雅各离开拉班", "ref": "创世记 30", "url": "https://int9.bolcc.taipei/QT/Fistline/559121007.mp3", "text": ""}, {"title": "作证据的石堆", "ref": "创世记 31", "url": "https://int9.bolcc.taipei/QT/Fistline/559121008.mp3", "text": ""}, {"title": "亏欠与偿还", "ref": "创世记 32:1~21", "url": "https://int9.bolcc.taipei/QT/Fistline/559121009.mp3", "text": ""}, {"title": "与神摔跤", "ref": "创世记 32:22~32", "url": "https://int9.bolcc.taipei/QT/Fistline/559121010.mp3", "text": ""}, {"title": "谦卑的力量", "ref": "创世记 33:1~11", "url": "https://int9.bolcc.taipei/QT/Fistline/559121011.mp3", "text": ""}, {"title": "设定适恰的目标", "ref": "创世记 33:12~20", "url": "https://int9.bolcc.taipei/QT/Fistline/559121012.mp3", "text": ""}, {"title": "言教与身教", "ref": "创世记 34", "url": "https://int9.bolcc.taipei/QT/Fistline/559121013.mp3", "text": ""}, {"title": "将家族分别为圣", "ref": "创世记 35", "url": "https://int9.bolcc.taipei/QT/Fistline/559121014.mp3", "text": ""}, {"title": "作梦的人", "ref": "创世记 37", "url": "https://int9.bolcc.taipei/QT/Fistline/559121015.mp3", "text": ""}, {"title": "化妆的祝福", "ref": "创世记 37", "url": "https://int9.bolcc.taipei/QT/Fistline/559121016.mp3", "text": ""}, {"title": "犹大", "ref": "创世记 38", "url": "https://int9.bolcc.taipei/QT/Fistline/559121017.mp3", "text": ""}, {"title": "赎回职场", "ref": "创世记 39~50", "url": "https://int9.bolcc.taipei/QT/Fistline/559150525.wav", "text": ""}, {"title": "凡事顺利", "ref": "创世记 39", "url": "https://int9.bolcc.taipei/QT/Fistline/559121018.mp3", "text": ""}, {"title": "拒绝试探", "ref": "创世记 39", "url": "https://int9.bolcc.taipei/QT/Fistline/559121019.mp3", "text": ""}, {"title": "拒绝情欲的试探", "ref": "创世记 39", "url": "https://int9.bolcc.taipei/QT/Fistline/559121020.mp3", "text": ""}, {"title": "神机会的风", "ref": "创世记 40", "url": "https://int9.bolcc.taipei/QT/Fistline/559121021.mp3", "text": ""}, {"title": "属天的智慧", "ref": "创世记 41", "url": "https://int9.bolcc.taipei/QT/Fistline/559121022.mp3", "text": ""}, {"title": "治理的艺术", "ref": "创世记 41", "url": "https://int9.bolcc.taipei/QT/Fistline/559121023.mp3", "text": ""}, {"title": "职场软实力", "ref": "创世记 42", "url": "https://int9.bolcc.taipei/QT/Fistline/559121024.mp3", "text": ""}, {"title": "诚信", "ref": "创世记 43", "url": "https://int9.bolcc.taipei/QT/Fistline/559121025.mp3", "text": ""}, {"title": "如何对过去放手", "ref": "创世记 44", "url": "https://int9.bolcc.taipei/QT/Fistline/559121026.mp3", "text": ""}, {"title": "兄弟情谊", "ref": "创世记 45", "url": "https://int9.bolcc.taipei/QT/Fistline/559121027.mp3", "text": ""}, {"title": "雅各下埃及", "ref": "创世记 46", "url": "https://int9.bolcc.taipei/QT/Fistline/559121028.mp3", "text": ""}, {"title": "歌珊地", "ref": "创世记 47", "url": "https://int9.bolcc.taipei/QT/Fistline/559121029.mp3", "text": ""}, {"title": "长者的祝福", "ref": "创世记 47,48", "url": "https://int9.bolcc.taipei/QT/Fistline/559121030.mp3", "text": ""}, {"title": "犹大的掌权者", "ref": "创世记 49", "url": "https://int9.bolcc.taipei/QT/Fistline/559131217.wav", "text": ""}, {"title": "补起生命的破口", "ref": "创世记 49", "url": "https://int9.bolcc.taipei/QT/Fistline/559121031.mp3", "text": ""}, {"title": "掌权的狮子", "ref": "创世记 49:8~12", "url": "https://int9.bolcc.taipei/QT/Fistline/559121101.mp3", "text": ""}, {"title": "服苦的仆人", "ref": "创世记 49", "url": "https://int9.bolcc.taipei/QT/Fistline/559121102.mp3", "text": ""}, {"title": "约瑟的祝福", "ref": "创世记 49", "url": "https://int9.bolcc.taipei/QT/Fistline/559121103.mp3", "text": ""}]</script>
-<div id="openingSplash" hidden aria-hidden="true"><svg viewBox="0 0 30 32" fill="none" stroke="url(#openingBrandInk)" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><defs><linearGradient id="openingBrandInk" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#173f37"/><stop offset="53%" stop-color="#24694f"/><stop offset="100%" stop-color="#e4af5e"/></linearGradient></defs><path d="M2 11q7-1 13 4 6-5 13-4v15q-6-1-13 3-7-4-13-3zM15 15v14M4 6l2 1m18 0 2-1M15 1v4M8 11a7 7 0 0 1 14 0"/></svg><strong>职场灵修</strong></div>
+<div id="openingSplash" hidden aria-hidden="true"><div id="openingBackdrop"></div><div id="openingBrand"><svg viewBox="0 0 30 32" fill="none" stroke="url(#openingBrandInk)" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><defs><linearGradient id="openingBrandInk" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#173f37"/><stop offset="53%" stop-color="#24694f"/><stop offset="100%" stop-color="#e4af5e"/></linearGradient></defs><path d="M2 11q7-1 13 4 6-5 13-4v15q-6-1-13 3-7-4-13-3zM15 15v14M4 6l2 1m18 0 2-1M15 1v4M8 11a7 7 0 0 1 14 0"/></svg><strong>职场灵修</strong></div></div>
 <main>
 <section id="home">
 <header><div class="brand" role="heading" aria-level="1"><svg viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 11q7-1 13 4 6-5 13-4v15q-6-1-13 3-7-4-13-3zM15 15v14M4 6l2 1m18 0 2-1M15 1v4M8 11a7 7 0 0 1 14 0"/></svg>职场灵修</div></header>
@@ -730,13 +733,13 @@ function pushRoute(hash,data={}){
 function upRoute(hash,data={}){
  if(history.state?.devotionParent===hash){history.back();return}
  history.replaceState(data,'',hash||location.pathname+location.search);
- restore();
+ restore(true);
 }
 function rise(el,delay=0){
  if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches||!el.animate)return;
  el.getAnimations().filter(a=>a.id==='devotion-rise').forEach(a=>a.cancel());
- const a=el.animate([{opacity:0,transform:'translateY(15px)'},{opacity:1,transform:'translateY(0)'}],
- {duration:300,delay,easing:'cubic-bezier(.22,.78,.35,1)',fill:'backwards'});
+ const a=el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],
+ {duration:330,delay,easing:'cubic-bezier(.2,.64,.32,1)',fill:'backwards'});
  a.id='devotion-rise';
 }
 const library=(()=>{
@@ -816,11 +819,12 @@ function back(){
  if(current<0)return;
  upRoute('#'+bookKey(current));
 }
-function restore(){
+function restore(animateIncoming=false){
  const m=/^#(?:(exodus|leviticus|numbers|deuteronomy|matthew|mark|luke|john|acts)-)?day-([1-9][0-9]?)$/.exec(location.hash);
  const index=m?episodes.findIndex((ep,i)=>bookKey(i)===(m[1]||'genesis')&&dayNo(i)===Number(m[2])):-1;
  if(index>=0&&!episodes[index].blocked)listen(index,false);
  else home();
+ if(animateIncoming)revealRoute();
 }
 
 
@@ -903,7 +907,7 @@ function restore(){
 
 $('next').onclick=()=>{if(!$('next').disabled)go(nextPlayable(current))};
 $('back').onclick=back;
-window.addEventListener('popstate',restore);
+window.addEventListener('popstate',()=>restore(!document.documentElement.classList.contains('opening-brand-in-flight')));
 window.addEventListener('pagehide',stop);
 window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&current>=0)back()});
@@ -1111,34 +1115,51 @@ restore();
  queue()
 })();
 
+function revealRoute(stagger=false){
+ if(!stagger){
+  if(!$('reader').hidden)rise($('reader'));
+  else if(!$('shelf').hidden){
+   const active=[...$('books').children].find(el=>!el.hidden&&el.querySelector('.bookPanel:not([hidden])'));
+   if(active)rise(active.querySelector('.bookPanel:not([hidden])'));
+   else [...$('books').children].filter(el=>!el.hidden).forEach((el,i)=>rise(el,i*38));
+  } else rise($('overview'));
+  return;
+ }
+ const parts=!$('reader').hidden?[...$('reader').children]:!$('shelf').hidden?[...$('shelf').children]:[...$('overview').children];
+ parts.filter(el=>el&&!el.hidden).slice(0,8).forEach((el,i)=>rise(el,i*50));
+}
 (function openingSplash(){
- const overlay=$('openingSplash'), main=document.querySelector('main');
+ const overlay=$('openingSplash'),pair=$('openingBrand'),backdrop=$('openingBackdrop'),main=document.querySelector('main');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  if(reduced.matches||!overlay.animate)return;
- const initialFocus=document.activeElement;
+ const initialFocus=document.activeElement,root=document.documentElement;
  let finished=false,waiting,safety;
  function finish(reveal){
   if(finished)return;
   finished=true;clearTimeout(waiting);clearTimeout(safety);
-  overlay.hidden=true;main.inert=false;
-  if(initialFocus&&initialFocus!==document.body&&!initialFocus.closest('[hidden]')) initialFocus.focus({preventScroll:true});
-  if(!reveal||reduced.matches)return;
-  let parts;
-  if(!$('reader').hidden)parts=[...$('reader').children];
-  else if(!$('shelf').hidden)parts=[...$('shelf').children];
-  else parts=[document.querySelector('#home header'),...$('overview').children];
-  parts.filter(x=>x&&!x.hidden).slice(0,8).forEach((el,i)=>rise(el,i*55));
+  overlay.hidden=true;root.classList.remove('opening-brand-in-flight');main.inert=false;
+  if(initialFocus&&initialFocus!==document.body&&!initialFocus.closest('[hidden]'))initialFocus.focus({preventScroll:true});
+  if(reveal&&!reduced.matches)revealRoute(true);
  }
- overlay.hidden=false;main.inert=true;
+ overlay.hidden=false;main.inert=true;root.classList.add('opening-brand-in-flight');
+ pair.lastElementChild.animate([{opacity:0},{opacity:1}],{duration:630,delay:100,fill:'backwards',easing:'ease-out'});
  window.addEventListener('pagehide',()=>finish(false),{once:true});
  reduced.addEventListener('change',e=>{if(e.matches)finish(false)},{once:true});
- window.addEventListener('popstate',()=>finish(false),{once:true});
+ window.addEventListener('popstate',()=>{if(!finished){finish(false);revealRoute()}},{once:true});
  waiting=setTimeout(()=>{
-  const exit=overlay.animate([{transform:'translateY(0)'},{transform:'translateY(-105%)'}],
-   {duration:350,easing:'cubic-bezier(.55,.05,.35,1)',fill:'forwards'});
-  exit.finished.then(()=>finish(true),()=>finish(false));
- },2150);
- safety=setTimeout(()=>finish(true),2750);
+  const from=pair.getBoundingClientRect();
+  const brand=document.querySelector('#home header .brand');
+  const to= !$('home').hidden&&brand ? brand.getBoundingClientRect():null;
+  const fallback=document.querySelector('#reader .top')?.getBoundingClientRect();
+  const x=(to?.left??fallback?.left??18)-from.left;
+  const y=(to?.top??fallback?.top??20)-from.top;
+  const scale=Math.min(.85, Math.max(.34,to?.width&&from.width?to.width/from.width:.51));
+  const move=pair.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate('+x+'px,'+y+'px) scale('+scale+')',opacity:to?1:0}],
+   {duration:630,easing:'cubic-bezier(.52,.03,.22,1)',fill:'forwards'});
+  backdrop.animate([{opacity:1},{opacity:0}],{duration:190,delay:440,fill:'forwards'});
+  move.finished.then(()=>finish(true),()=>finish(false));
+ },1760);
+ safety=setTimeout(()=>finish(true),2700);
 })();
 </script>
 </body></html>
